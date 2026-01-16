@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import dotenv from "dotenv";
+
 const API_KEY =    import.meta.env.VITE_API_KEY
 const SEARCH_URL = "https://www.googleapis.com/youtube/v3/search";
 
@@ -11,6 +11,7 @@ const Video = ({ category }) => {
   const [videos, setVideos] = useState([]);
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+  console.log(API_KEY)
 
   useEffect(() => {
     const fetchVideos = async () => {
@@ -44,6 +45,8 @@ const Video = ({ category }) => {
         marginTop: "6%",
       }}
     >
+
+      
       {videos.map((video) => (
         <div
           key={video.id.videoId}
